@@ -41,7 +41,7 @@ const About: React.FC = () => {
                 A Elevarte nasceu da crença de que marketing eficaz exige estratégia sólida, execução precisa e visão de negócio. Somos mais que uma agência — somos parceiros de crescimento.
               </p>
               <p className="text-gray-500 text-base leading-relaxed font-light">
-                Com uma equipe multidisciplinar e tecnologia de ponta, atendemos desde startups em fase de tração até empresas consolidadas que precisam reposicionar sua marca.
+                Somos de Itajaí (SC) e atendemos empresas de Itajaí, Balneário Camboriú, Navegantes e região — de negócios em fase de tração a empresas consolidadas que precisam reposicionar a marca.
               </p>
             </div>
 

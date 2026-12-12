@@ -1,33 +1,22 @@
-import React, { useState, useEffect, useRef } from 'react';
-
-interface NavbarProps {
-  onLogoUpload: (url: string) => void;
-  logoUrl: string | null;
-}
+import React, { useState, useEffect } from 'react';
 
 const links = [
-  { href: '#/sobre', label: 'Quem Somos' },
-  { href: '#services', label: 'Serviços' },
-  { href: '#/cases', label: 'Cases' },
-  { href: '#/blog', label: 'Blog' },
-  { href: '#contact', label: 'Contato' },
+  { href: '/sobre/', label: 'Quem Somos' },
+  { href: '/#services', label: 'Serviços' },
+  { href: '/cases/', label: 'Cases' },
+  { href: '/blog/', label: 'Blog' },
+  { href: '/#contact', label: 'Contato' },
 ];
 
-const Navbar: React.FC<NavbarProps> = ({ onLogoUpload, logoUrl }) => {
+const Navbar: React.FC = () => {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const fileRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 40);
     window.addEventListener('scroll', handler);
     return () => window.removeEventListener('scroll', handler);
   }, []);
-
-  const handleFile = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (file) onLogoUpload(URL.createObjectURL(file));
-  };
 
   return (
     <header
@@ -36,9 +25,9 @@ const Navbar: React.FC<NavbarProps> = ({ onLogoUpload, logoUrl }) => {
       }`}
     >
       <nav className="max-w-7xl mx-auto px-6 flex items-center justify-between min-h-[40px]">
-        <a href="#/" className="flex items-center gap-2.5 group leading-none">
-          <img src="/imagens/logo.png.png" alt="Elevarte" className="h-8 w-auto object-contain block transition-opacity group-hover:opacity-70" />
-          <img src="/imagens/woodmark.png.png" alt="Elevarte" className="h-7 w-auto object-contain block transition-opacity group-hover:opacity-70" />
+        <a href="/" className="flex items-center gap-2.5 group leading-none" aria-label="Agência Elevarte — página inicial">
+          <img src="/imagens/logo.png.png" alt="Elevarte" width={32} height={32} className="h-8 w-auto object-contain block transition-opacity group-hover:opacity-70" />
+          <img src="/imagens/woodmark.png.png" alt="" width={120} height={28} className="h-7 w-auto object-contain block transition-opacity group-hover:opacity-70" />
         </a>
 
         {/* Desktop links */}
@@ -57,7 +46,7 @@ const Navbar: React.FC<NavbarProps> = ({ onLogoUpload, logoUrl }) => {
         </ul>
 
         <a
-          href="#contact"
+          href="/#contact"
           className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white text-[11px] uppercase tracking-widest font-bold transition-all duration-300 shimmer-effect"
         >
           Fale Conosco
@@ -95,7 +84,7 @@ const Navbar: React.FC<NavbarProps> = ({ onLogoUpload, logoUrl }) => {
           ))}
           <li>
             <a
-              href="#contact"
+              href="/#contact"
               className="inline-block mt-2 px-5 py-2.5 rounded-full bg-indigo-600 text-white text-[11px] uppercase tracking-widest font-bold"
               onClick={() => setMenuOpen(false)}
             >

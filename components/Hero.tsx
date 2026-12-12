@@ -2,6 +2,12 @@ import React, { useEffect, useRef } from 'react';
 
 const WORDS = ['POSICIONAMENTO.', 'CRESCIMENTO.', 'RESULTADO.', 'ESTRATÉGIA.'];
 
+// Número "aleatório" fixo: o HTML gerado no build e o do navegador ficam iguais.
+const rnd = (i: number, salt: number) => {
+  const x = Math.sin(i * 12.9898 + salt * 78.233) * 43758.5453;
+  return x - Math.floor(x);
+};
+
 const STATS = [
   { target: 120, suffix: '+', label: 'Clientes' },
   { target: 5, suffix: 'x', label: 'ROI Médio' },
@@ -49,8 +55,8 @@ const StatCounter: React.FC<{ target: number; suffix: string; label: string }> =
 const Hero: React.FC = () => {
   const wordRef = useRef<HTMLSpanElement>(null);
   const indexRef = useRef(0);
-  const charRef = useRef(0);
-  const deletingRef = useRef(false);
+  const charRef = useRef(WORDS[0].length);
+  const deletingRef = useRef(true);
   const timerRef = useRef<ReturnType<typeof setTimeout>>();
 
   useEffect(() => {
@@ -77,7 +83,7 @@ const Hero: React.FC = () => {
         timerRef.current = setTimeout(type, 40);
       }
     };
-    timerRef.current = setTimeout(type, 1000);
+    timerRef.current = setTimeout(type, 2200);
     return () => clearTimeout(timerRef.current);
   }, []);
 
@@ -97,13 +103,13 @@ const Hero: React.FC = () => {
             key={i}
             className="particle"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDuration: `${4 + Math.random() * 6}s`,
-              animationDelay: `${Math.random() * 4}s`,
-              width: `${1 + Math.random() * 2}px`,
-              height: `${1 + Math.random() * 2}px`,
-              opacity: 0.3 + Math.random() * 0.5,
+              left: `${(rnd(i, 1) * 100).toFixed(2)}%`,
+              top: `${(rnd(i, 2) * 100).toFixed(2)}%`,
+              animationDuration: `${(4 + rnd(i, 3) * 6).toFixed(2)}s`,
+              animationDelay: `${(rnd(i, 4) * 4).toFixed(2)}s`,
+              width: `${(1 + rnd(i, 5) * 2).toFixed(2)}px`,
+              height: `${(1 + rnd(i, 6) * 2).toFixed(2)}px`,
+              opacity: Number((0.3 + rnd(i, 7) * 0.5).toFixed(2)),
             }}
           />
         ))}
@@ -113,7 +119,7 @@ const Hero: React.FC = () => {
         {/* Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass border border-indigo-500/20 mb-10 animate-fade-slide-up">
           <span className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse" />
-          <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-indigo-300">Agência 360° de Marketing</span>
+          <span className="text-[10px] uppercase tracking-[0.3em] font-bold text-indigo-300">Agência 360° de Marketing · Itajaí/SC</span>
         </div>
 
         {/* Main headline */}
@@ -122,18 +128,18 @@ const Hero: React.FC = () => {
           <div className="mask-wrapper" style={{ marginTop: '-0.18em' }}><span className="mask-text text-white" style={{ animationDelay: '0.15s' }}>negócio com</span></div>
           <div className="pb-2" style={{ marginTop: '-0.12em' }}>
             <span className="gradient-text italic" style={{ paddingBottom: '0.15em', display: 'inline-block' }}>
-              <span ref={wordRef} />
+              <span ref={wordRef}>{WORDS[0]}</span>
             </span>
           </div>
         </h1>
 
         <p className="animate-fade-slide-up text-gray-400 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed font-light mt-4 md:mt-8 mb-10 md:mb-12" style={{ animationDelay: '0.8s' }}>
-          A estratégia vem antes da execução. Combinamos inteligência de dados, criatividade e tecnologia para transformar sua marca.
+          Agência de marketing digital em Itajaí (SC). A estratégia vem antes da execução: combinamos inteligência de dados, criatividade e tecnologia para transformar sua marca.
         </p>
 
         <div className="animate-fade-slide-up flex flex-col sm:flex-row gap-4 justify-center items-center" style={{ animationDelay: '1s' }}>
           <a
-            href="#contact"
+            href="/#contact"
             className="group relative px-8 py-4 bg-indigo-600 rounded-full text-white text-sm font-bold uppercase tracking-widest shimmer-effect hover:bg-indigo-500 transition-all duration-300 hover:shadow-[0_0_40px_rgba(99,102,241,0.5)]"
           >
             Quero Crescer
@@ -142,7 +148,7 @@ const Hero: React.FC = () => {
             </svg>
           </a>
           <a
-            href="#cases"
+            href="/#cases"
             className="px-8 py-4 rounded-full glass border border-white/10 text-white text-sm font-bold uppercase tracking-widest hover:border-indigo-400/40 transition-all duration-300"
           >
             Ver Cases
@@ -184,8 +190,8 @@ const Hero: React.FC = () => {
             key={`bubble-${i}`}
             className="absolute rounded-full border border-indigo-400/20"
             style={{
-              left: `${10 + Math.random() * 80}%`,
-              top: `${10 + Math.random() * 80}%`,
+              left: `${(10 + rnd(i, 8) * 80).toFixed(2)}%`,
+              top: `${(10 + rnd(i, 9) * 80).toFixed(2)}%`,
               width: `${30 + i * 20}px`,
               height: `${30 + i * 20}px`,
               background: `radial-gradient(circle at 30% 30%, rgba(99,102,241,0.08), transparent)`,

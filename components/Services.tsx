@@ -1,51 +1,9 @@
 import React from 'react';
 import RevealText from './RevealText';
 import { useReveal } from './useReveal';
+import { SERVICES } from '../site';
 
-const services = [
-  {
-    number: '01',
-    title: 'Tráfego Pago',
-    desc: 'Campanhas estratégicas no Google, Meta, TikTok e LinkedIn com foco em conversão e ROI máximo.',
-    tags: ['Google Ads', 'Meta Ads', 'TikTok Ads', 'LinkedIn'],
-    icon: '↗',
-  },
-  {
-    number: '02',
-    title: 'Social Media',
-    desc: 'Gestão completa das redes sociais com conteúdo relevante, consistente e orientado a engajamento.',
-    tags: ['Instagram', 'LinkedIn', 'YouTube', 'TikTok'],
-    icon: '◎',
-  },
-  {
-    number: '03',
-    title: 'Branding & Identidade',
-    desc: 'Construção e reposicionamento de marca com design system, naming e estratégia de voz.',
-    tags: ['Identidade Visual', 'Naming', 'Tom de Voz'],
-    icon: '◈',
-  },
-  {
-    number: '04',
-    title: 'SEO & Conteúdo',
-    desc: 'Estratégia editorial e otimização técnica para dominar o ranqueamento orgânico do seu nicho.',
-    tags: ['On-Page', 'Off-Page', 'Blog', 'Link Building'],
-    icon: '◐',
-  },
-  {
-    number: '05',
-    title: 'CRM & Automação',
-    desc: 'Funis de venda, e-mail marketing e automação para nutrir leads e aumentar a taxa de fechamento.',
-    tags: ['RD Station', 'HubSpot', 'ActiveCampaign'],
-    icon: '⊕',
-  },
-  {
-    number: '06',
-    title: 'Analytics & BI',
-    desc: 'Dashboards em tempo real, atribuição de receita e relatórios gerenciais para decisões estratégicas.',
-    tags: ['GA4', 'Looker Studio', 'Power BI'],
-    icon: '⊞',
-  },
-];
+const services = SERVICES;
 
 const Services: React.FC = () => {
   useReveal();
@@ -65,9 +23,10 @@ const Services: React.FC = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {services.map((s, i) => (
-            <div
+            <a
               key={s.number}
-              className="reveal reveal-scale glass rounded-2xl p-7 card-hover border border-white/5 hover:border-indigo-500/20 group"
+              href={`/servicos/${s.slug}/`}
+              className="reveal reveal-scale glass rounded-2xl p-7 card-hover border border-white/5 hover:border-indigo-500/20 group block"
               style={{ transitionDelay: `${i * 0.08}s` }}
             >
               <div className="flex items-start justify-between mb-6">
@@ -86,7 +45,10 @@ const Services: React.FC = () => {
                   </span>
                 ))}
               </div>
-            </div>
+              <span className="mt-6 inline-flex items-center gap-2 text-[10px] uppercase tracking-widest font-black text-indigo-400">
+                Saiba mais <span aria-hidden="true">→</span>
+              </span>
+            </a>
           ))}
         </div>
 
@@ -95,7 +57,7 @@ const Services: React.FC = () => {
             href="#contact"
             className="inline-flex items-center gap-3 px-8 py-4 rounded-full glass border border-indigo-500/30 text-indigo-300 text-sm font-bold uppercase tracking-widest hover:bg-indigo-600/10 transition-all duration-300"
           >
-            Ver todos os serviços
+            Falar sobre o meu projeto
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
