@@ -44,7 +44,7 @@ const Contact: React.FC = () => {
                 <span className="gradient-text">crescer de verdade?</span>
               </h2>
               <p className="text-gray-400 text-base leading-relaxed font-light max-w-md">
-                Agende uma conversa com nossos estrategistas. Sem compromisso, sem pitch agressivo — só estratégia honesta.
+                Agende uma conversa com nossos estrategistas. Sem compromisso, sem pitch agressivo — só estratégia honesta. Atendemos Itajaí, Balneário Camboriú, Navegantes e região, presencialmente ou online.
               </p>
             </div>
 
@@ -77,8 +77,9 @@ const Contact: React.FC = () => {
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[9px] uppercase tracking-widest font-black text-gray-600 mb-2">Nome</label>
+                  <label htmlFor="contact-name" className="block text-[9px] uppercase tracking-widest font-black text-gray-500 mb-2">Nome</label>
                   <input
+                    id="contact-name"
                     name="name"
                     required
                     value={form.name}
@@ -88,20 +89,23 @@ const Contact: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <label className="block text-[9px] uppercase tracking-widest font-black text-gray-600 mb-2">Telefone</label>
+                  <label htmlFor="contact-phone" className="block text-[9px] uppercase tracking-widest font-black text-gray-500 mb-2">Telefone</label>
                   <input
+                    id="contact-phone"
                     name="phone"
+                    type="tel"
                     value={form.phone}
                     onChange={handleChange}
-                    placeholder="(11) 99999-9999"
+                    placeholder="(47) 99999-9999"
                     className="w-full bg-gray-900/80 border border-white/8 rounded-xl px-4 py-3 text-white text-sm placeholder-gray-600 focus:outline-none focus:border-indigo-500/50 transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[9px] uppercase tracking-widest font-black text-gray-600 mb-2">E-mail</label>
+                <label htmlFor="contact-email" className="block text-[9px] uppercase tracking-widest font-black text-gray-500 mb-2">E-mail</label>
                 <input
+                  id="contact-email"
                   name="email"
                   type="email"
                   required
@@ -113,8 +117,9 @@ const Contact: React.FC = () => {
               </div>
 
               <div>
-                <label className="block text-[9px] uppercase tracking-widest font-black text-gray-600 mb-2">Conte sobre seu negócio</label>
+                <label htmlFor="contact-message" className="block text-[9px] uppercase tracking-widest font-black text-gray-500 mb-2">Conte sobre seu negócio</label>
                 <textarea
+                  id="contact-message"
                   name="message"
                   required
                   rows={4}

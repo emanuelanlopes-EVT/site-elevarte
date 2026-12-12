@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import RevealText from './RevealText';
 import { useReveal } from './useReveal';
-import { GoogleGenAI } from '@google/genai';
 import { Niche } from '../types';
 
 const niches = Object.values(Niche);
@@ -69,6 +68,8 @@ Responda em português com:
 
 Seja direto, específico e orientado a resultados.`;
 
+      // Carregado só quando alguém usa o planner, para não pesar no carregamento do site.
+      const { GoogleGenAI } = await import('@google/genai');
       const ai = new GoogleGenAI({ apiKey });
       const response = await ai.models.generateContent({
         model: 'gemini-2.5-flash',
@@ -106,8 +107,9 @@ Seja direto, específico e orientado a resultados.`;
         <div className="reveal reveal-scale glass rounded-3xl p-8 md:p-10 border border-white/8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.2em] font-black text-gray-500 mb-2">Nicho *</label>
+              <label htmlFor="planner-niche" className="block text-[10px] uppercase tracking-[0.2em] font-black text-gray-500 mb-2">Nicho *</label>
               <select
+                id="planner-niche"
                 value={niche}
                 onChange={(e) => setNiche(e.target.value)}
                 className="w-full bg-gray-900/80 border border-white/8 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-indigo-500/50 transition-colors appearance-none"
@@ -120,8 +122,9 @@ Seja direto, específico e orientado a resultados.`;
             </div>
 
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.2em] font-black text-gray-500 mb-2">Objetivo Principal *</label>
+              <label htmlFor="planner-goal" className="block text-[10px] uppercase tracking-[0.2em] font-black text-gray-500 mb-2">Objetivo Principal *</label>
               <input
+                id="planner-goal"
                 type="text"
                 value={goal}
                 onChange={(e) => setGoal(e.target.value)}
@@ -131,8 +134,9 @@ Seja direto, específico e orientado a resultados.`;
             </div>
 
             <div>
-              <label className="block text-[10px] uppercase tracking-[0.2em] font-black text-gray-500 mb-2">Orçamento Mensal</label>
+              <label htmlFor="planner-budget" className="block text-[10px] uppercase tracking-[0.2em] font-black text-gray-500 mb-2">Orçamento Mensal</label>
               <input
+                id="planner-budget"
                 type="text"
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}

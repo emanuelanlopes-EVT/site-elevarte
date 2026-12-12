@@ -42,7 +42,7 @@ const SobrePage: React.FC = () => {
             Começamos atendendo negócios locais que estavam cansados de "postar por postar" sem ver retorno. Percebemos que faltava o principal: <strong className="text-white">estratégia</strong>. A partir daí, estruturamos um método que une inteligência de dados, criatividade e execução consistente.
           </p>
           <p className="text-gray-400 leading-relaxed">
-            Hoje atendemos desde startups em fase de tração até empresas consolidadas que precisam reposicionar a marca. Cada projeto começa com um diagnóstico honesto e termina com resultado medível — do primeiro post ao fechamento da venda.
+            Somos de Itajaí (SC) e hoje atendemos desde negócios em fase de tração até empresas consolidadas de Itajaí, Balneário Camboriú, Navegantes e região que precisam reposicionar a marca. Cada projeto começa com um diagnóstico honesto e termina com resultado medível — do primeiro post ao fechamento da venda.
           </p>
         </div>
 
