@@ -1,9 +1,9 @@
 ---
-name: motion-lancamento
-description: Cria vídeos verticais de motion design para lançamentos e imóveis no estilo da referência "Reserva Buriti" (brandtpro), com foto que vira card, palavras entrando com desfoque, contadores, cortina de folhagem, mosaico com zoom e CTA. Use quando pedirem "edição igual à referência", "estilo Reserva Buriti", motion imobiliário ou vídeo de lançamento.
+name: vitrine-viva
+description: Estilo "Vitrine Viva" da Elevarte. Cria vídeos verticais de motion design para lançamentos e imóveis no estilo da referência "Reserva Buriti" (brandtpro), com foto que vira card, palavras entrando com desfoque, contadores, cortina de folhagem, mosaico com zoom e CTA. Use quando pedirem "Vitrine Viva", "edição igual à referência", "estilo Reserva Buriti", motion imobiliário ou vídeo de lançamento.
 ---
 
-# Motion de lançamento (referência: instagram.com/reel/DhQUUm9hJaT)
+# Vitrine Viva: motion de lançamento (referência: instagram.com/reel/DhQUUm9hJaT)
 
 Copie a GRAMÁTICA (ritmo, movimentos, hierarquia). Não copie as fotos, o logo, os textos nem a música da referência.
 Nunca invente metragem, preço, localização ou diferencial: peça ao cliente.
@@ -63,3 +63,8 @@ Nunca invente metragem, preço, localização ou diferencial: peça ao cliente.
 5. Conferir folha de quadros das transições: nada cortado, texto legível por ≥ 1 s, nenhum tranco.
 
 Com vídeo gravado (ex.: corretor falando), use a fala como narração e aplique cards, rótulos e transições sobre os trechos; não cubra o rosto.
+
+## Padrão de nomes
+- Estilo: **Vitrine Viva**. Pedido típico: "faz um Vitrine Viva do imóvel X".
+- Arquivo final: `vitrine-viva_<cliente>_<imovel>_v1.mp4` (minúsculas, sem acento; suba o número a cada versão).
+- Testes com dados de exemplo levam `_TESTE` no fim e não são publicados.
