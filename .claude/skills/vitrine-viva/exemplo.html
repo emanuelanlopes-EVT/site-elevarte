@@ -3,18 +3,19 @@
 <script src="{{SKILL}}/node_modules/gsap/dist/gsap.min.js"></script>
 <style>
 @font-face{font-family:Outfit;src:url({{SKILL}}/node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2);font-weight:100 900}
-:root{--claro:#f0ebe4;--medio:#7a9a7c;--morro:#668668;--escuro:#30493b;--destaque:#b18c5c}
+/* CORES DA MARCA DO CLIENTE: troque só esta linha */
+:root{--claro:#f0ebe4;--medio:#7a9a7c;--morro:#668668;--escuro:#30493b;--destaque:#b18c5c;--folha:#3c6b2f}
 *{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:Outfit;color:var(--escuro);background:var(--claro)}
 .cena,.full{position:absolute;inset:0;overflow:hidden}.cena{visibility:hidden}.full{width:1080px;height:1920px;object-fit:cover}
 .w{display:inline-block}.t{position:absolute;left:90px;right:90px;text-align:center}
 .fino{font-weight:300;font-size:92px;line-height:1.05}.forte{font-weight:750;font-size:136px;line-height:1.05;letter-spacing:-.03em}
 .caps{font-weight:500;font-size:28px;letter-spacing:.18em}
-.veu{position:absolute;inset:0;background:linear-gradient(#f0ebe4ee,#f0ebe499 38%,#f0ebe400 58%)}
-.creme{background:var(--claro)}.grade{position:absolute;inset:0;background:linear-gradient(#30493b0c 2px,#0000 2px) 0 0/135px 135px,linear-gradient(90deg,#30493b0c 2px,#0000 2px) 0 0/135px 135px}
+.veu{position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--claro) 93%,transparent),color-mix(in srgb,var(--claro) 60%,transparent) 38%,color-mix(in srgb,var(--claro) 0%,transparent) 58%)}
+.creme{background:var(--claro)}.grade{position:absolute;inset:0;background:linear-gradient(color-mix(in srgb,var(--escuro) 5%,transparent) 2px,#0000 2px) 0 0/135px 135px,linear-gradient(90deg,color-mix(in srgb,var(--escuro) 5%,transparent) 2px,#0000 2px) 0 0/135px 135px}
 .card{position:absolute;overflow:hidden;border-radius:34px;box-shadow:0 26px 60px #1e2e2440}.card img,.b img{width:100%;height:100%;object-fit:cover;display:block}
 .leg{position:absolute;font-weight:500;font-size:34px;line-height:1.15}
 .pilula{position:absolute;border-radius:99px;display:flex;align-items:center;justify-content:center;font-weight:600;white-space:nowrap}
-.verde{background:linear-gradient(#86a585,var(--medio) 55%,var(--morro))}
+.verde{background:linear-gradient(color-mix(in srgb,var(--medio) 88%,white),var(--medio) 55%,var(--morro))}
 .morro{position:absolute;bottom:0;width:1080px}
 .folha{position:absolute;width:560px;filter:blur(13px)}
 .mosaico{position:absolute;left:120px;top:640px;width:840px;height:840px}.b{position:absolute;width:264px;height:264px;border-radius:30px;overflow:hidden;box-shadow:0 16px 36px #1e2e2438;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
@@ -39,24 +40,24 @@
  <div class="card" id="d2" style="left:380px;top:720px;width:600px;height:400px"><img src="img/f4.jpg"></div><div class="leg" id="e2" style="right:735px;top:750px;text-align:right">Quartos claros —</div>
  <div class="card" id="d3" style="left:100px;top:1180px;width:600px;height:400px"><img src="img/f11.jpg" style="object-position:0 52%"></div><div class="leg" id="e3" style="left:735px;top:1210px">— Churrasqueira</div></div>
 
-<div class="cena verde" id="s4"><svg class="morro" viewBox="0 0 1080 420"><path fill="#5d7d61" d="M0 90C180 10 330 60 520 40S860 120 1080 80V420H0Z"/></svg>
+<div class="cena verde" id="s4"><svg class="morro" viewBox="0 0 1080 420"><path style="fill:color-mix(in srgb,var(--morro) 90%,black)" d="M0 90C180 10 330 60 520 40S860 120 1080 80V420H0Z"/></svg>
  <div class="t" id="h4" style="top:330px;color:#fff;font-weight:700;font-size:104px" data-w="0,.25">Venha conhecer</div><div class="t" id="g4" style="top:460px;color:#fff;font-weight:300;font-size:50px" data-w="0,.15,.3">por dentro</div>
  <div class="mosaico" id="mo"></div></div>
 
-<div class="cena" id="s5" style="background:var(--escuro)"><img class="full" id="f5" src="img/f2.jpg"><div class="full" style="background:#30493bc4"></div>
+<div class="cena" id="s5" style="background:var(--escuro)"><img class="full" id="f5" src="img/f2.jpg"><div class="full" style="background:color-mix(in srgb,var(--escuro) 77%,transparent)"></div>
  <svg id="logo" viewBox="-100 -100 200 200" style="position:absolute;left:450px;top:560px;width:180px;color:#fff"><use href="#palma"/></svg>
  <div class="t" id="x1" style="top:770px;color:#fff;font-weight:300;font-size:80px" data-w="0,.2">Agende sua</div><div class="t forte" id="x2" style="top:850px;color:#fff">visita</div>
  <div class="pilula" id="cta" style="left:330px;top:1070px;width:420px;height:96px;background:var(--destaque);color:#fff;font-size:42px">Clique no link</div></div>
 
-<svg class="folha" id="o1" viewBox="-100 -100 200 200" style="right:-300px;top:-270px;color:#35502b"><use href="#palma"/></svg>
-<svg class="folha" id="o2" viewBox="-100 -100 200 200" style="left:-300px;bottom:-270px;color:#35502b"><use href="#palma"/></svg>
+<svg class="folha" id="o1" viewBox="-100 -100 200 200" style="right:-300px;top:-270px;color:color-mix(in srgb,var(--folha) 75%,black)"><use href="#palma"/></svg>
+<svg class="folha" id="o2" viewBox="-100 -100 200 200" style="left:-300px;bottom:-270px;color:color-mix(in srgb,var(--folha) 75%,black)"><use href="#palma"/></svg>
 <div class="passa" id="folhagem" style="filter:blur(11px)"></div>
 <div class="passa" id="faixas" style="filter:blur(9px)"></div>
 <script src="{{SKILL}}/motor.js"></script><script>
 // folha de palmeira desenhada em SVG
 {let s='';for(let i=0;i<17;i++){const a=(-205+i*14.4)*Math.PI/180,c=Math.cos(a),q=Math.sin(a),n=[-q*5,c*5];s+=`<path fill="currentColor" d="M0 20L${c*45+n[0]} ${20+q*45+n[1]}L${c*92} ${20+q*92}L${c*45-n[0]} ${20+q*45-n[1]}Z"/>`}$('#palma').innerHTML=s+'<path stroke="currentColor" stroke-width="5" d="M0 20V95"/>';}
-$('#folhagem').innerHTML='<div style="position:absolute;left:560px;top:0;width:1180px;height:2520px;background:#223c1c"></div>'+[...Array(22)].map((_,i)=>`<svg viewBox="-100 -100 200 200" style="position:absolute;width:1150px;left:${150+(i*397)%1050}px;top:${-250+Math.floor(i/3)*300}px;color:${['#3c6b2f','#5b8f45','#2c5223'][i%3]};transform:rotate(${i*47}deg)"><use href="#palma"/></svg>`).join('');
-$('#faixas').innerHTML='<div style="position:absolute;left:560px;top:-200px;width:1500px;height:3000px;transform:skewX(-14deg);background:repeating-linear-gradient(90deg,#7a9a7c 0 150px,#8dab8c 150px 210px)"></div>';
+$('#folhagem').innerHTML='<div style="position:absolute;left:560px;top:0;width:1180px;height:2520px;background:color-mix(in srgb,var(--folha) 55%,black)"></div>'+[...Array(22)].map((_,i)=>`<svg viewBox="-100 -100 200 200" style="position:absolute;width:1150px;left:${150+(i*397)%1050}px;top:${-250+Math.floor(i/3)*300}px;color:${['var(--folha)','color-mix(in srgb,var(--folha) 80%,white)','color-mix(in srgb,var(--folha) 75%,black)'][i%3]};transform:rotate(${i*47}deg)"><use href="#palma"/></svg>`).join('');
+$('#faixas').innerHTML='<div style="position:absolute;left:560px;top:-200px;width:1500px;height:3000px;transform:skewX(-14deg);background:repeating-linear-gradient(90deg,var(--medio) 0 150px,color-mix(in srgb,var(--medio) 85%,white) 150px 210px)"></div>';
 const F=['f1','f7','f10','f4','LOGO','f6','f5','AMB','f11'];
 $('#mo').innerHTML=F.map((f,i)=>`<div class="b" style="left:${(i%3)*288}px;top:${Math.floor(i/3)*288}px;${f=='LOGO'?'background:var(--escuro);z-index:2':f=='AMB'?'background:var(--claro)':''}">${f=='LOGO'?'<svg viewBox="-100 -100 200 200" width="150" color="#fff" id="lg"><use href="#palma"/></svg>':f=='AMB'?'<span style="font-size:30px;font-weight:300">sala + </span><b style="font-size:44px">sacada</b>':`<img src="img/${f}.jpg">`}</div>`).join('');
 

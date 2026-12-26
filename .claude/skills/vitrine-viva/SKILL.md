@@ -47,6 +47,13 @@ Nunca invente metragem, preço, localização ou diferencial: peça ao cliente.
 - 3 profundidades: fundo (grade quase invisível, silhuetas a ~30%), conteúdo, primeiro plano (folha muito desfocada nos cantos).
 - Fotos com a mesma luz (fim de tarde quente). Margem ~10%.
 
+## Regra de cor (obrigatória)
+- Use SEMPRE as cores da marca do cliente. As cores medidas acima são só da referência.
+- Sem as cores do cliente, peça códigos, logo ou manual; não adivinhe.
+- Troque a linha `:root` do HTML: `--claro` fundo, `--medio` fundo colorido, `--morro` relevo, `--escuro` texto e CTA, `--destaque` só preço e botão, `--folha` folhagem (pode seguir a marca).
+- Confira o contraste: `--escuro` sobre `--claro`, e branco sobre `--medio` e `--destaque`.
+- Miriam: cores AINDA NÃO recebidas.
+
 ## Som
 - Há sinal forte e central na faixa de voz, 13-24 dB acima das laterais, até ~20,5 s, e palavras em tempo irregular: indica **narração contínua** com a música embaixo. As palavras NÃO foram transcritas; o texto na tela serve de resumo.
 - Estrutura da fala: desejo → nome e local → produto e número → 3 diferenciais → objeção → preço → escassez → CTA.
